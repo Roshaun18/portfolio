@@ -11,17 +11,19 @@ function Art({type}) {
     {type==='wave'&&<>{[40,75,110].map(r=><circle key={r} cx="200" cy="130" r={r} stroke="#c084fc55"/>)}
       <motion.path d="M0 130H90l15-25 18 55 22-115 28 170 24-125 20 60 16-20h167" stroke="#f0abfc" strokeWidth="3" initial={{pathLength:0}} whileInView={{pathLength:1}} transition={{duration:2.5,repeat:Infinity}}/></>}
     {type==='graph'&&<>{[[70,50],[60,200],[130,130],[330,60],[340,190],[270,130]].map(([x,y])=><g key={x}><path className="dash" d={`M${x} ${y}L200 130`} stroke="#818cf8" strokeWidth="2"/><rect x={x-18} y={y-22} width="36" height="44" rx="6" fill="#1e1b4b" stroke="#a5b4fc"/></g>)}<circle cx="200" cy="130" r="34" fill="#7c3aed" stroke="#22d3ee" strokeWidth="3"/></>}
+    {type==='chart'&&<>{[80,130,100,170,140].map((h,i)=><motion.rect key={i} x={50+i*65} width="38" rx="8" fill={i===3?'#22d3ee':'#8b5cf6'} initial={{height:0,y:220}} whileInView={{height:h,y:220-h}} viewport={{once:true}} transition={{duration:.8,delay:i*.1}}/>)}<path d="M30 221H375" stroke="#a5b4fc"/></>}
   </svg>
 }
-const bg={map:'from-blue-950 to-cyan-950',wave:'from-fuchsia-950 to-violet-950',graph:'from-indigo-950 to-slate-950'}
+const bg={map:'from-blue-950 to-cyan-950',wave:'from-fuchsia-950 to-violet-950',graph:'from-indigo-950 to-slate-950',chart:'from-violet-950 to-blue-950'}
 
 function Card({p,i}) {
+  const wide=i===0||i===3
   const rx=useSpring(useMotionValue(0)), ry=useSpring(useMotionValue(0))
   return <motion.article style={{rotateX:rx,rotateY:ry,transformPerspective:1400}}
     onPointerMove={e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();ry.set((e.clientX-r.left-r.width/2)/r.width*6);rx.set(-(e.clientY-r.top-r.height/2)/r.height*6)}}
     onPointerLeave={()=>{rx.set(0);ry.set(0)}}
-    className={`glass grid overflow-hidden rounded-[2rem] ${i?'':'md:grid-cols-[1.3fr_1fr] md:col-span-2'}`}>
-    <div className={`h-64 bg-gradient-to-br ${bg[p.art]} ${i?'':'md:h-full'}`}><Art type={p.art}/></div>
+    className={`glass grid overflow-hidden rounded-[2rem] ${wide?'md:grid-cols-[1.3fr_1fr]':''}`}>
+    <div className={`h-64 bg-gradient-to-br ${bg[p.art]} ${wide?'md:h-full':''}`}><Art type={p.art}/></div>
     <div className="p-7">
       <h3 className="text-2xl md:text-3xl">{p.name}</h3><p className="mt-3 text-slate-300">{p.text}</p>
       <ul className="mt-5 flex flex-wrap gap-2">{p.tech.map(t=><li key={t} className="rounded-full bg-violet-500/20 px-3 py-1 text-xs">{t}</li>)}</ul>
@@ -33,5 +35,5 @@ function Card({p,i}) {
   </motion.article>
 }
 export default function Projects() {
-  return <Section id="projects" title="Featured projects"><div className="grid gap-6 md:grid-cols-2">{projects.map((p,i)=><Reveal key={p.name} className={i?'':'md:col-span-2'}><Card p={p} i={i}/></Reveal>)}</div></Section>
+  return <Section id="projects" title="Featured projects"><div className="grid gap-6 md:grid-cols-2">{projects.map((p,i)=><Reveal key={p.name} className={i===0||i===3?'md:col-span-2':''}><Card p={p} i={i}/></Reveal>)}</div></Section>
 }
