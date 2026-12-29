@@ -1,5 +1,5 @@
 // Add your real links here. Empty project links stay hidden.
-export const links = { email: '', linkedin: '', github: '' }
+export const links = { email: 'nuroshaun18@gmail.com', linkedin: 'https://www.linkedin.com/in/roshaun-n-u/', github: 'https://github.com/Roshaun18' }
 export const nav = ['About','Skills','Projects','Experience','Contact']
 export const skills = [
  ['Frontend',['HTML','CSS','JavaScript','React','Angular','Tailwind CSS']],
