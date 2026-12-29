@@ -12,6 +12,8 @@ export const projects = [
  {name:'ResQ',art:'wave',text:'An AI-driven seismic response system designed to support disaster response using historical data and machine learning predictions.',tech:['Python','Random Forest','AI/ML'],github:'https://github.com/Roshaun18/ResQ',demo:''},
  {name:'RAG-DTS',art:'graph',text:'A research project involving Retrieval-Augmented Generation and decision-support technology.',tech:['RAG','Decision support','Research'],github:'',demo:''},
  {name:'Expense Tracker',art:'chart',text:'An app for recording and keeping track of expenses.',tech:['React Native','Go','MongoDB'],github:'https://github.com/Roshaun18/expense-tracker',demo:''},
+ {name:'Trelanz',art:'site',text:'A company website for an end-to-end recruitment firm, presenting its services for employers and candidates.',tech:['WordPress','Kubio'],demo:'https://trelanz.com'},
+ {name:'Poongulam School of Layam',art:'drum',text:'A website for a school in West Mambalam, Chennai, teaching classical percussion and vocal music.',tech:['Angular','Firebase'],demo:'https://poongulam-school-of-layam.web.app'},
 ]
 export const awards = [
  ['Award','NPTEL Introduction to IoT','91%, Top 5%'],
